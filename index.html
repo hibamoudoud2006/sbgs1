@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBGS - Société des Boissons Gazeuses au Souss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon website" href="LOGO\sbgs.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .loading-spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #dc2626;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+        }
+        .hero-pattern {
+            background-image: radial-gradient(#dc2626 0.5px, transparent 0.5px), radial-gradient(#dc2626 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800">
+    <!-- Fixed Navigation -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="bg-white rounded-full p-2 shadow-md mr-3">
+                    <!-- Navbar logo -->
+                    <img src="LOGO/sbgs.png" alt="Logo SBGS" class="h-8 w-8 object-contain">
+                </div>
+                <span class="text-xl font-bold text-red-600 tracking-wider">SBGS</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-red-600 font-medium hover:text-red-700 transition">Accueil</a>
+                <a href="#about" class="text-gray-600 hover:text-red-600 transition">À propos</a>
+                <a href="#gallery" class="text-gray-600 hover:text-red-600 transition">Galerie</a>
+                <a href="#careers" class="text-gray-600 hover:text-red-600 transition">Carrières</a>
+                <a href="#contact" class="text-gray-600 hover:text-red-600 transition">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 hover:text-red-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="text-red-600 font-medium py-2 border-b border-gray-100">Accueil</a>
+                <a href="#about" class="text-gray-600 py-2 border-b border-gray-100">À propos</a>
+                <a href="#gallery" class="text-gray-600 py-2 border-b border-gray-100">Galerie</a>
+                <a href="#careers" class="text-gray-600 py-2 border-b border-gray-100">Carrières</a>
+                <a href="#contact" class="text-gray-600 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 gradient-bg">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold text-red-600 mb-4">Société des Boissons Gazeuses au Souss</h1>
+                <p class="text-lg text-gray-600 mb-6">Partenaire officiel de Coca-Cola au Maroc, spécialisée dans la fabrication, l'embouteillage et la distribution de boissons rafraîchissantes.</p>
+                <div class="flex space-x-4">
+                    <a href="#register" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-medium transition shadow-md">S'inscrire</a>
+                    <a href="#about" class="border border-red-600 text-red-600 hover:bg-red-50 px-6 py-3 rounded-lg font-medium transition">En savoir plus</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center animate-fade-in">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 bg-red-100 rounded-full absolute -z-10 top-4 left-4"></div>
+                    <!-- Hero section main image -->
+                    <img src="LOGO/sbgs.png" alt="Produits SBGS"
+                         class="w-56 h-56 md:w-72 md:h-72 object-contain rounded-full shadow-xl relative z-10 mx-auto" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-red-600 mb-12">À propos de SBGS</h2>
+            <div class="flex flex-col md:flex-row items-center mb-16">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <!-- About section image: Use sbgs2.jpg from LOGO folder -->
+                    <img src="LOGO/sbgs2.jpg" alt="Usine SBGS" class="w-full h-auto rounded-lg shadow-md">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Notre Histoire</h3>
+                    <p class="text-gray-600 mb-4">Fondée en 1985, la Société des Boissons Gazeuses au Souss (SBGS) est devenue un acteur majeur dans l'industrie des boissons au Maroc. En tant que partenaire officiel de Coca-Cola, nous nous engageons à fournir des produits de qualité supérieure à nos consommateurs.</p>
+                    <p class="text-gray-600">Notre usine moderne située dans la région du Souss utilise des technologies de pointe pour garantir la qualité et la fraîcheur de nos produits tout en respectant les normes environnementales les plus strictes.</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-red-50 p-6 rounded-lg shadow-sm">
+                    <div class="text-red-600 text-3xl mb-4">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4 class="font-semibold text-lg mb-2">Engagement Environnemental</h4>
+                    <p class="text-gray-600">Nous mettons en œuvre des pratiques durables pour réduire notre empreinte écologique et promouvoir le recyclage.</p>
+                </div>
+                <div class="bg-red-50 p-6 rounded-lg shadow-sm">
+                    <div class="text-red-600 text-3xl mb-4">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h4 class="font-semibold text-lg mb-2">Qualité Exceptionnelle</h4>
+                    <p class="text-gray-600">Nos produits répondent aux normes de qualité internationales les plus élevées pour garantir votre satisfaction.</p>
+                </div>
+                <div class="bg-red-50 p-6 rounded-lg shadow-sm">
+                    <div class="text-red-600 text-3xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="font-semibold text-lg mb-2">Communauté Locale</h4>
+                    <p class="text-gray-600">Nous soutenons activement le développement économique et social de notre région à travers divers programmes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-red-600 mb-12">Notre Galerie</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="relative group overflow-hidden rounded-lg shadow-md">
+                    <img src="LOGO/sbgs3.jpg" alt="SBGS équipe" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-white font-medium">Notre équipe</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-md">
+                    <img src="LOGO/sbgs2.jpg" alt="SBGS usine" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-white font-medium">Notre usine</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-md">
+                    <img src="LOGO/sbgs1.jpg" alt="SBGS production" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-white font-medium">Production</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-md">
+                    <img src="LOGO/sbgs4.jpg" alt="SBGS distribution" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-white font-medium">Distribution</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-md">
+                    <img src="LOGO/Coca-Cola.jpg" alt="Coca-Cola" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-white font-medium">Coca-Cola</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-lg shadow-md">
+                    <img src="LOGO/sbgs5.jpg" alt="SBGS Divers" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-white font-medium">Divers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-red-600 mb-12">Rejoignez notre équipe</h2>
+            
+            <div class="max-w-4xl mx-auto bg-gray-50 rounded-xl shadow-md overflow-hidden mb-12">
+                <div class="md:flex">
+                    <div class="md:w-1/3 bg-red-600 p-6 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <i class="fas fa-briefcase text-5xl mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Postuler pour un stage</h3>
+                            <p class="text-sm opacity-90">Démarrez votre carrière avec SBGS</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 p-6">
+                        <form id="applyForm" class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nom" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                                    <input type="text" id="nom" name="nom" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                                </div>
+                                <div>
+                                    <label for="prenom" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                                    <input type="text" id="prenom" name="prenom" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                                </div>
+                                <div>
+                                    <label for="cin" class="block text-sm font-medium text-gray-700 mb-1">CIN</label>
+                                    <input type="text" id="cin" name="cin" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="cv" class="block text-sm font-medium text-gray-700 mb-1">CV (PDF uniquement)</label>
+                                <div class="flex items-center">
+                                    <label for="cv" class="cursor-pointer bg-white border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50 transition flex items-center">
+                                        <i class="fas fa-file-pdf text-red-600 mr-2"></i>
+                                        <span id="cvFileName">Choisir un fichier</span>
+                                        <input type="file" id="cv" name="cv" accept="application/pdf" class="hidden" required>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="lettre" class="block text-sm font-medium text-gray-700 mb-1">Lettre de motivation (PDF uniquement)</label>
+                                <div class="flex items-center">
+                                    <label for="lettre" class="cursor-pointer bg-white border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50 transition flex items-center">
+                                        <i class="fas fa-file-pdf text-red-600 mr-2"></i>
+                                        <span id="lettreFileName">Choisir un fichier</span>
+                                        <input type="file" id="lettre" name="lettre" accept="application/pdf" class="hidden" required>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pourquoi souhaitez-vous rejoindre SBGS ?</label>
+                                <textarea id="message" name="message" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-medium transition">
+                                Envoyer la candidature
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <div class="text-red-600 text-2xl mb-3">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Production</h3>
+                    <p class="text-gray-600 text-sm">Opportunités dans notre département de production et logistique.</p>
+                    <a href="#" class="inline-block mt-3 text-red-600 text-sm font-medium hover:underline">Voir postes →</a>
+                </div>
+                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <div class="text-red-600 text-2xl mb-3">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Commercial</h3>
+                    <p class="text-gray-600 text-sm">Rejoignez notre équipe commerciale dynamique et ambitieuse.</p>
+                    <a href="#" class="inline-block mt-3 text-red-600 text-sm font-medium hover:underline">Voir postes →</a>
+                </div>
+                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <div class="text-red-600 text-2xl mb-3">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">R&D</h3>
+                    <p class="text-gray-600 text-sm">Contribuez à l'innovation dans notre département Recherche & Développement.</p>
+                    <a href="#" class="inline-block mt-3 text-red-600 text-sm font-medium hover:underline">Voir postes →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-red-600 mb-12">Contactez-nous</h2>
+            
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Nos coordonnées</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="text-red-600 mt-1 mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Adresse</h4>
+                                <p class="text-gray-600">Zone Industrielle, Agadir, Maroc</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-red-600 mt-1 mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Téléphone</h4>
+                                <p class="text-gray-600">+212 5 28 82 00 00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-red-600 mt-1 mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Email</h4>
+                                <p class="text-gray-600">contact@sbgs.ma</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-red-600 mt-1 mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Heures d'ouverture</h4>
+                                <p class="text-gray-600">Lundi - Vendredi: 8h00 - 18h00</p>
+                                <p class="text-gray-600">Samedi: 8h00 - 12h30</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Suivez-nous</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Envoyez-nous un message</h3>
+                    <form class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                                <input type="text" id="contact-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="contact-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-1">Sujet</label>
+                            <input type="text" id="contact-subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition">
+                        </div>
+                        <div>
+                            <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="contact-message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition"></textarea>
+                        </div>
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded-lg font-medium transition">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-white rounded-full p-2 mr-3">
+                            <!-- Footer logo -->
+                            <img src="LOGO/sbgs.png" alt="Logo SBGS" class="h-6 w-6 object-contain">
+                        </div>
+                        <span class="text-xl font-bold text-white">SBGS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Partenaire officiel de Coca-Cola au Maroc, spécialisée dans la fabrication, l'embouteillage et la distribution de boissons rafraîchissantes.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition text-sm">Accueil</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition text-sm">À propos</a></li>
+                        <li><a href="#gallery" class="text-gray-300 hover:text-white transition text-sm">Galerie</a></li>
+                        <li><a href="#careers" class="text-gray-300 hover:text-white transition text-sm">Carrières</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition text-sm">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Produits</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition text-sm">Coca-Cola</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition text-sm">Fanta</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition text-sm">Sprite</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition text-sm">Schweppes</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition text-sm">Eaux minérales</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-300 text-sm mb-4">Abonnez-vous à notre newsletter pour recevoir nos dernières actualités.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg text-gray-800 w-full focus:outline-none">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-300 text-sm mb-4 md:mb-0">© 2023 SBGS. Tous droits réservés.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-white transition text-sm">Politique de confidentialité</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition text-sm">Conditions d'utilisation</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition text-sm">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Registration form submission
+        const signupForm = document.getElementById('signupForm');
+        const signupBtn = document.getElementById('signupBtn');
+        const btnText = document.getElementById('btnText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const terms = document.getElementById('terms').checked;
+            
+            // Simple validation
+            if (!name || !email || !password || !terms) {
+                errorMessage.textContent = 'Veuillez remplir tous les champs obligatoires.';
+                errorMessage.classList.remove('hidden');
+                setTimeout(() => errorMessage.classList.add('hidden'), 5000);
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMessage.textContent = 'Veuillez entrer une adresse email valide.';
+                errorMessage.classList.remove('hidden');
+                setTimeout(() => errorMessage.classList.add('hidden'), 5000);
+                return;
+            }
+            
+            // Password validation
+            if (password.length < 8) {
+                errorMessage.textContent = 'Le mot de passe doit contenir au moins 8 caractères.';
+                errorMessage.classList.remove('hidden');
+                setTimeout(() => errorMessage.classList.add('hidden'), 5000);
+                return;
+            }
+            
+            // Show loading state
+            btnText.textContent = 'Traitement...';
+            loadingSpinner.classList.remove('hidden');
+            signupBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Hide loading state
+                btnText.textContent = 'S\'inscrire';
+                loadingSpinner.classList.add('hidden');
+                signupBtn.disabled = false;
+                
+                // Show success message
+                successMessage.classList.remove('hidden');
+                
+                // Reset form
+                signupForm.reset();
+                
+                // Redirect after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }, 2000);
+        });
+
+        // File input handlers for career form
+        document.getElementById('cv').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : 'Choisir un fichier';
+            document.getElementById('cvFileName').textContent = fileName;
+        });
+
+        document.getElementById('lettre').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : 'Choisir un fichier';
+            document.getElementById('lettreFileName').textContent = fileName;
+        });
+
+        // Career form submission
+        document.getElementById('applyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const nom = document.getElementById('nom').value.trim();
+            const prenom = document.getElementById('prenom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const cin = document.getElementById('cin').value.trim();
+            const cv = document.getElementById('cv').files[0];
+            const lettre = document.getElementById('lettre').files[0];
+            const message = document.getElementById('message').value.trim();
+            
+            // Simple validation
+            if (!nom || !prenom || !email || !cin || !cv || !lettre || !message) {
+                alert('Veuillez remplir tous les champs obligatoires.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Veuillez entrer une adresse email valide.');
+                return;
+            }
+            
+            // File type validation
+            if (cv.type !== 'application/pdf') {
+                alert('Le CV doit être un fichier PDF.');
+                return;
+            }
+            
+            if (lettre.type !== 'application/pdf') {
+                alert('La lettre de motivation doit être un fichier PDF.');
+                return;
+            }
+            
+            // Here you would typically send the form data to a server
+            // For this example, we'll just show a success message
+            alert('Votre candidature a été envoyée avec succès !');
+            this.reset();
+            document.getElementById('cvFileName').textContent = 'Choisir un fichier';
+            document.getElementById('lettreFileName').textContent = 'Choisir un fichier';
+        });
+
+        // Contact form submission
+        document.querySelector('#contact form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Votre message a été envoyé avec succès !');
+            this.reset();
+        });
+    </script>
+    <script>
+    
+</body>
+</html>
